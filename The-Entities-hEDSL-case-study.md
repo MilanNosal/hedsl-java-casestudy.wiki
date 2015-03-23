@@ -4,7 +4,7 @@
 
 For following the case study You need the NetBeans IDE (the plugin was tested on 7.4, but should be working on any version since 7.0). Downloadable at: https://netbeans.org/downloads/
 
-Checking out the repository of this project will provide You with a NetBeans project named _EntityLanguage_. In the project directory under the `src` You will find the _EDSLAddon_ NetBeans plugin ('EDSLAddon.nbm', the project site is https://code.google.com/p/edsl-addon/ ). How to install it You will find at: http://wiki.netbeans.org/InstallingAPlugin
+Checking out the repository of this project will provide You with a NetBeans project named _EntityLanguage_. In the project directory under the `src` You will find the _EDSLAddon_ NetBeans plugin ('EDSLAddon.nbm', the project site is https://github.com/MilanNosal/edsl-addon ). How to install it You will find at: http://wiki.netbeans.org/InstallingAPlugin
 
 ## Goal
 
