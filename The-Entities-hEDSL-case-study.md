@@ -1,12 +1,12 @@
-=Entities language case study=
+# Entities language case study
 
-==Setup==
+## Setup
 
 For following the case study You need the NetBeans IDE (the plugin was tested on 7.4, but should be working on any version since 7.0). Downloadable at: https://netbeans.org/downloads/
 
-Checking out the SVN repository of this project will provide You with a NetBeans project named _EntityLanguage_. In the project directory under the `src` You will find the _EDSLAddon_ NetBeans plugin ('EDSLAddon.nbm', the project site is https://code.google.com/p/edsl-addon/ ). How to install it You will find at: http://wiki.netbeans.org/InstallingAPlugin
+Checking out the repository of this project will provide You with a NetBeans project named _EntityLanguage_. In the project directory under the `src` You will find the _EDSLAddon_ NetBeans plugin ('EDSLAddon.nbm', the project site is https://code.google.com/p/edsl-addon/ ). How to install it You will find at: http://wiki.netbeans.org/InstallingAPlugin
 
-==Goal==
+## Goal
 
 The goal of the case study is to implement a homogeneous embedded DSL (hEDSL) for CRUD applications, and to use the _EDSLAddon_ plugin along with hEDSL language manipulations to make the language more usable for *non-programming* domain experts. The main role in this experiment will play the NetBeans IDE.
 
@@ -14,19 +14,17 @@ The Entities language should support writing down entities with their properties
 
 An example of the language sentence defining a simple Hospital:
 
-{{{
-entity Patient
-   property name string required length (5, 30)
-   property age integer range (0, 120)
-}}}
+`entity Patient`
+   `property name string required length (5, 30)`
+   `property age integer range (0, 120)`
 
-==Entities language model==
+## Entities language model
 
 First step is implementing a language semantic model ( http://martinfowler.com/dslCatalog/semanticModel.html ). The model is implemented as Java classes.
 
 You can find the Entities language model in the `entities.language.metamodel` package of the _EntityLanguage_ NetBeans project. There are quite logical language concepts: an entity and a property, both named, the type of the property and finally the whole model. The constraints that can be set upon the properties are implemented in the `entities.language.metamodel.constraints` package. All the source codes have JavaDoc comments explaining them in more details.
 
-==Entities expression builder==
+## Entities expression builder
 
 The first version of the expression builder we implemented with nested functions pattern ( http://blog.sanaulla.info/2013/05/30/creating-internal-dsls-in-java-java-8-adopting-martin-fowlers-approach/ ).
 
@@ -34,28 +32,26 @@ The expression builder is the `entities.language.builder.StaticEntityBuilder`. T
 
 `entities.models.HospitalStatic` (without static import):
 
-{{{
-package entities.models;
+`package entities.models;`
 
-import entities.language.builder.StaticEntityBuilder;
-import entities.language.metamodel.Model;
+`import entities.language.builder.StaticEntityBuilder;`
+`import entities.language.metamodel.Model;`
 
-public class HospitalStatic {
+`public class HospitalStatic {`
     
-    public void compose() {
-        StaticEntityBuilder.entity("Patient",
-                StaticEntityBuilder.property("name", 
-                        StaticEntityBuilder.string, StaticEntityBuilder.required(), StaticEntityBuilder.length(5, 30)),
-                StaticEntityBuilder.property("age", 
-                        StaticEntityBuilder.integer, StaticEntityBuilder.range(0, 120))
-        );
-    }
+    `public void compose() {`
+        `StaticEntityBuilder.entity("Patient",`
+                `StaticEntityBuilder.property("name", `
+                        `StaticEntityBuilder.string, StaticEntityBuilder.required(), StaticEntityBuilder.length(5, 30)),`
+                `StaticEntityBuilder.property("age", `
+                        `StaticEntityBuilder.integer, StaticEntityBuilder.range(0, 120))`
+        `);`
+    `}`
     
-    public Model getModel() {
-        return StaticEntityBuilder.getModel();
-    }
-}
-}}}
+    `public Model getModel() {`
+        `return StaticEntityBuilder.getModel();`
+    `}`
+`}`
 
 The main part that can be expected to be of the domain expert's interest is the body of the compose method. The rest is just Java syntactic noise required to compile and to mediate the model to the rest of the infrastructure. The model creation is tested in the `entities.Main` class.
 
