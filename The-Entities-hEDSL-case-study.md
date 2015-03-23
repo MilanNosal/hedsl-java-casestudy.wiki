@@ -1,5 +1,3 @@
-#summary The Entities hEDSL case study
-
 =Entities language case study=
 
 ==Setup==
